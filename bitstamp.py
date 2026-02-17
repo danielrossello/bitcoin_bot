@@ -16,9 +16,19 @@ def ao_abrir(ws):
     json_subscribe = """
     
 {
-    "    
-    
+    "event": "subscribe",
+    "data": {
+        "channel": "live_trades_btcusd"
+    }
+}
 """
+
+def ao_fechar(ws):
+    print("fechou a conexao")
+
+def erro(ws, erro):
+    print("Deu erro")
+    print(erro)
 
 def ao_receber_mensagem(ws, mensagem):
     mensagem = json.loads(mensagem)
@@ -39,3 +49,5 @@ if __name__ == "__main__":
                                 on_message=ao_receber_mensagem,
                                 on_error=erro)
     ws.run_forever(sslopt={"cert_reqs": ssl.CERT_NONE})
+
+
