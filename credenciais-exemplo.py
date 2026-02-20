@@ -1,0 +1,3 @@
+USERNAME = '9999999'
+KEY = 'xxx'
+SECRET = 'yyy'
